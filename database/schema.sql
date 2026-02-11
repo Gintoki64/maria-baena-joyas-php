@@ -1,0 +1,49 @@
+CREATE TABLE IF NOT EXISTS admins (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS joyas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    descripcion TEXT,
+    precio REAL NOT NULL DEFAULT 0,
+    destacada INTEGER NOT NULL DEFAULT 0,
+    activa INTEGER NOT NULL DEFAULT 1,
+    fecha_creacion TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS imagenes_joya (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    joya_id INTEGER NOT NULL,
+    ruta_archivo TEXT NOT NULL,
+    orden INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (joya_id) REFERENCES joyas(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS materiales (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS tallas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS joya_material (
+    joya_id INTEGER NOT NULL,
+    material_id INTEGER NOT NULL,
+    PRIMARY KEY (joya_id, material_id),
+    FOREIGN KEY (joya_id) REFERENCES joyas(id) ON DELETE CASCADE,
+    FOREIGN KEY (material_id) REFERENCES materiales(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS joya_talla (
+    joya_id INTEGER NOT NULL,
+    talla_id INTEGER NOT NULL,
+    PRIMARY KEY (joya_id, talla_id),
+    FOREIGN KEY (joya_id) REFERENCES joyas(id) ON DELETE CASCADE,
+    FOREIGN KEY (talla_id) REFERENCES tallas(id) ON DELETE CASCADE
+);

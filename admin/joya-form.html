@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joya - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <h1>MARIA BAENA</h1>
+                <span>JOYAS</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin/index.html">
+                    <span class="icon">&#9632;</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/admin/joyas.html" class="active">
+                    <span class="icon">&#9830;</span>
+                    <span>Joyas</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="#" id="logoutBtn">
+                    <span class="icon">&#8592;</span>
+                    <span>Cerrar sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <h1 id="formTitle">Nueva Joya</h1>
+                <a href="/admin/joyas.html" class="btn btn-outline">Volver</a>
+            </div>
+
+            <form class="admin-form" id="joyaForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="precio">Precio (€) *</label>
+                        <input type="number" id="precio" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Opciones</label>
+                        <div class="checkbox-group" style="margin-top: 8px">
+                            <label><input type="checkbox" id="activa" checked> Activa</label>
+                            <label><input type="checkbox" id="destacada"> Destacada</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Materiales</label>
+                    <div class="multi-select" id="materialesSelect"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tallas</label>
+                    <div class="multi-select" id="tallasSelect"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Imágenes</label>
+                    <div class="image-upload-area" id="uploadArea">
+                        <p>Haz clic o arrastra imágenes aquí</p>
+                        <input type="file" id="imageInput" multiple accept="image/*">
+                    </div>
+                    <div class="image-previews" id="imagePreviews"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a href="/admin/joyas.html" class="btn btn-outline">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="/js/admin/auth.js"></script>
+    <script src="/js/admin/joyas.js"></script>
+</body>
+</html>

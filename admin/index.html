@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <h1>MARIA BAENA</h1>
+                <span>JOYAS</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin/index.html" class="active">
+                    <span class="icon">&#9632;</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/admin/joyas.html">
+                    <span class="icon">&#9830;</span>
+                    <span>Joyas</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="#" id="logoutBtn">
+                    <span class="icon">&#8592;</span>
+                    <span>Cerrar sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="admin-stats" id="stats">
+                <div class="stat-card">
+                    <div class="stat-label">Total joyas</div>
+                    <div class="stat-value" id="statTotal">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Joyas activas</div>
+                    <div class="stat-value" id="statActivas">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Joyas destacadas</div>
+                    <div class="stat-value" id="statDestacadas">-</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/admin/auth.js"></script>
+    <script>
+        checkAuth();
+
+        async function loadDashboard() {
+            try {
+                const res = await fetch('/api/admin/productos');
+                if (!res.ok) return;
+
+                const joyas = await res.json();
+
+                document.getElementById('statTotal').textContent = joyas.length;
+                document.getElementById('statActivas').textContent = joyas.filter(j => j.activa).length;
+                document.getElementById('statDestacadas').textContent = joyas.filter(j => j.destacada).length;
+            } catch (e) {
+                console.error('Error loading dashboard:', e);
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+</html>
